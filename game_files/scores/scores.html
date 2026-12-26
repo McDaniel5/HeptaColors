@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeptaColors — Scores</title>
+    <link rel="icon" href="/images/logo_bgrm_edit.png" type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0 16px 40px 16px;
+    min-height: 100vh;
+    background-color: #18181b;
+    background-image:url('/images/blue_space_merged.jpg');
+    background-position:center top;
+    background-repeat:repeat-y;
+    background-size:100% auto;
+    color: #f4f4f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+        }
+
+        .top-header {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 720px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 24px 0;
+    box-sizing: border-box;
+}
+
+.navbar {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-around;
+    background-color: #232731;
+    padding: 14px 20px;
+    gap: 20px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .navbar a:hover {
+            color: #00ffe1;
+        }
+
+#auth-btn {
+    grid-column: 3;
+    justify-self: end;
+    position: static;
+    margin: 0;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: normal;
+    border: 2px solid #555;
+    border-radius: 5px;
+    background: #52525b;
+    color: #fff;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+}
+
+#auth-btn.is-logout:hover {
+    background: #e74d4d;
+}
+
+#auth-btn.is-login:hover {
+    background: #3de99e;
+    color: #111;
+}
+
+@media (max-width: 720px) {
+    .top-header {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    #auth-btn {
+        grid-column: 1;
+        order: 2;
+        justify-self: end;
+        padding: 7px 14px;
+        font-size: 15px;
+    }
+
+    .navbar {
+        grid-column: 1;
+        order: 1;
+        justify-content: space-between;
+        padding: 10px 12px;
+        gap: 8px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navbar a {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+}
+
+        .card {
+            width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            background: #27272a99;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        input, select, button {
+            padding: 9px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #52525b;
+        }
+        input, select {
+            background: #18181b;
+            color: #f4f4f5;
+        }
+        button {
+            cursor: pointer;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        a {
+            color: #60a5fa;
+        }
+        #status {
+            width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+            padding: 12px;
+            border-radius: 6px;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        th, td {
+            border: 1px solid #3f3f46;
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background: #18181b;
+        }
+        .level-group {
+            margin-top: 14px;
+        }
+        
+    </style>
+</head>
+<body>
+    <script type="module">
+    import { logoutToAuth } from '/auth.js';
+
+    const logoutBtn = document.getElementById('logout-btn');
+    logoutBtn?.addEventListener('click', () => {
+        logoutToAuth();
+    });
+</script>
+ <header class="top-header">
+    <nav class="navbar">
+        <a href="/game/game.html">Home</a>
+        <a style="color: #7897ba;" href="/scores/scores.html">Scores</a>
+        <a href="/list/top_list.html">List</a>
+        <a href="/profile/profile.html">Profile</a>
+        <a href="/controls.html">Controls</a>
+    </nav>
+    <button type="button" id="auth-btn" class="is-login">Login</button>
+</header>
+    <h2>Scores</h2>
+    <div id="status">Checking session...</div>
+
+    <div class="card">
+        <h3>Personal Scores (Grouped by Level)</h3>
+        <form id="user-scores-form" class="row">
+            <button type="submit">Load User Scores</button>
+        </form>
+        <div id="user-scores-result"></div>
+    </div>    
+
+    <script type="module" src="scores.js"></script>
+</body>
+</html>

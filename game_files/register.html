@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeptaColors — Account</title>
+    <link rel="icon" href="images/logo_bgrm_edit.png" type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 0 16px;
+            background: #18181b;
+            color: #f4f4f5;
+            background-image: url('images/blue_space.jpg');
+            height: 100%;
+            background-position-y: 0%;
+            background-repeat: repeat-y;
+            background-size: cover;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding: 16px;
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            background: #27272a88;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #52525b;
+        }
+        input {
+            color: #f4f4f5;
+            background: #18181b;
+        }
+        button {
+            cursor: pointer;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        #logout-btn {
+            background: #52525b;
+            width: 100%;
+        }
+        #logout-btn:hover {
+            background: #e74d4d;
+        }
+        #status {
+            padding: 12px;
+            border-radius: 6px;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        #text {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Account</h2>
+
+    <form id="register-form">
+        <h3>Register</h3>
+        <input type="text" name="name" placeholder="Nickname (max 50 chars)" maxlength="50" required />
+        <input type="email" name="email" placeholder="Email (e.g. player@example.com)" maxlength="254" required />
+        <input type="password" name="password" placeholder="Password (min 6 chars)" minlength="6" required />
+        <button type="submit">Register</button>
+    </form>
+    <div id="text">Already have an account? Login <a href="/auth.html">here</a>.</div>
+
+
+    <!--<button type="button" id="logout-btn">Logout</button>-->
+    <!--<div id="status"></div>-->
+
+    <script type="module" src="/auth.js"></script>
+</body>
+</html>

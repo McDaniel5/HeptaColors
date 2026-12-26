@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeptaColors</title>
+    <link rel="icon" href="../images/logo_bgrm_edit.png" type="image/png">
+    <link rel="stylesheet" href="game.css">
+    <!--<script>
+    (function () {
+        const token = localStorage.getItem('hepta_jwt_token');
+        const hasValidShape = typeof token === 'string' && token.split('.').length === 3;
+        if (!hasValidShape) {
+            localStorage.removeItem('hepta_jwt_token');
+            localStorage.removeItem('hepta_user_info');
+            if (!window.location.pathname.endsWith('/auth.html') && !window.location.pathname.endsWith('auth.html')) {
+                window.location.replace('/auth.html');
+            }
+        }
+    })();
+</script>-->
+</head>
+<body>
+    <script type="module">
+    import { logoutToAuth } from '/auth.js';
+
+    const logoutBtn = document.getElementById('logout-btn');
+    logoutBtn?.addEventListener('click', () => {
+        logoutToAuth();
+    });
+
+  window.addEventListener("keydown", function(e) {
+    // Check if the pressed key is one of the arrow keys
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault(); // Stop the default scrolling behavior
+    }
+  }, false);
+</script>
+
+    <header class="top-header">
+    <nav class="navbar">
+        <a style="color: #7897ba;" href="game.html">Home</a>
+        <a href="/scores/scores.html">Scores</a>
+        <a href="/list/top_list.html">List</a>
+        <a href="/profile/profile.html">Profile</a>
+        <a href="/controls.html">Controls</a>
+    </nav>
+    <button type="button" id="auth-btn" class="is-login">Login</button>
+</header>
+    <div id="menu">
+        <div><img src="../images/logo_bgrm_edit.png" id="Logo"></div>
+        <h1>Hepta Colors</h1>
+        <div id="status">Checking session...</div>
+        
+        <div class="grid-container">
+        <div class="box">
+            <h3>Zen Mode</h3>
+            <label for="zenSides">Choose polygon: </label>
+            <select id="zenSides">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9" selected>9</option>
+            </select>
+            <button type="button" class="level-btn" onclick="startZen()" style= "width: 160px">Start</button>
+        </div>
+        
+        <div class = "box">
+            <h3>Arcade Mode</h3>
+            <button type="button" class="level-btn" onclick="startArcade(1)" style= "width: 187px" >Level 1</button><br>
+            <button type="button" class="level-btn" onclick="startArcade(2)" style= "width: 187px">Level 2</button><br>
+            <button type="button" class="level-btn" onclick="startArcade(3)" style= "width: 187px">Level 3</button>
+        </div>
+        
+        <div class="box">
+<div id="competitiveLobby">
+    <div id="competitiveHudBanner" style="display:none; position:absolute; top:12px; left:50%; transform:translateX(-50%); background:rgba(15,23,42,0.9); color:#93c5fd; padding:8px 14px; border-radius:6px; border:1px solid #475569; z-index:20;">
+    <span id="liveRoomStatus">Connecting...</span>
+</div>
+    <h3>Competitive Mode</h3>
+    <button type="button" class="level-btn" onclick="createCompetitiveRoom()">Create Room</button>
+    <div style="margin-top: 8px;">
+        <input
+            type="text"
+            id="roomCodeInput"
+            placeholder="Enter code"
+            maxlength="6"
+            style="padding: 10px 12px; margin-bottom: 10px;font-size: 16px; text-transform: uppercase; width: 170px; border-radius: 5px; border: 2px solid #555; background: #18181b; color: #fff;"
+        />
+        <button type="button" class="level-btn" onclick="joinCompetitiveRoom()" style="width:150px">Join Room</button>
+    </div>
+    </div>
+    <p id="roomStatus" style="margin-top: 8px; min-height: 22px; color: #93c5fd;"></p>
+    </div>
+</div>
+    </div>
+    
+    <div id="gameContainer" class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div id="dpad">
+            <button type="button" data-code="ArrowUp" aria-label="Up">&#9650;</button>
+            <button type="button" data-code="ArrowLeft" aria-label="Left">&#9664;</button>
+            <button type="button" data-code="ArrowDown" aria-label="Down">&#9660;</button>
+            <button type="button" data-code="ArrowRight" aria-label="Right">&#9654;</button>
+        </div>
+
+        <!-- Shown when inspecting the clean canvas after clicking Camera -->
+        <div id="snapshotBar">
+            <span>Screenshot saved!</span>
+            <button type="button" onclick="restoreMenuAfterSnapshot()">Back to Menu</button>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="overlay">
+            <h2>Game Paused</h2>
+            <button type="button" class="level-btn" style="width: 187px;" onclick="resumeCurrentGame()">Resume</button>
+            <button type="button" class="level-btn" style="width: 187px;" onclick="restartCurrentGame()">Restart</button>
+            <button type="button" class="level-btn" style="width: 187px;" onclick="exitToMainMenu()">Main Menu</button>
+            <button type="button" id="touchModeBtn" class="level-btn touch-only-control" style="width: 187px;" onclick="toggleTouchControlMode()">Touch: Swipe</button>
+            <button type="button" onclick="takeScreenshot('pause')">&#128247;</button>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="gameOverMenu" class="overlay">
+            <h2 id="gameOverTitle">Game Over</h2>
+            <p id="gameOverReason"></p>
+            <button type="button" class="level-btn" onclick="restartCurrentGame()">Restart</button>
+            <button type="button" class="level-btn" onclick="exitToMainMenu()">Exit to Main Menu</button>
+            <button type="button" onclick="takeScreenshot('gameover')">&#128247;</button>
+        </div>
+
+        <!-- Competitive Game Over Menu (no Restart) -->
+        <div id="compGameOverMenu" class="overlay">
+            <h2 id="compGameOverTitle">Match Over</h2>
+            <p id="compGameOverReason"></p>
+            <button type="button" class="level-btn" onclick="exitToMainMenu()">Exit to Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Load Modular Scripts -->
+    <!--<script>
+    if (!localStorage.getItem('hepta_jwt_token')) {
+        window.location.replace('/auth.html');
+    }
+</script>-->
+
+    <script src="shared.js"></script>
+    <script src="zenMode.js"></script>
+    <script src="arcadeBase.js"></script>
+    <script src="arcadeLevels.js"></script>
+    <script src="soundManager.js"></script>
+
+    <script type="module">
+        import { API_BASE, WS_URL } from '/config.js';
+        import { getAuthToken, getStoredUser, logoutToAuth } from '/auth.js';
+
+        import { CompetitiveGame } from './competitiveMode.js';
+
+function startCompetitive(roomCode = null) {
+    if (currentGame) currentGame.destroy();
+    lastSession = { mode: 'competitive', roomCode };
+
+    const sides = parseInt(document.getElementById('zenSides').value, 10) || 7;
+    const roomStatusEl = document.getElementById('roomStatus');
+
+    // The game screen opens only after the server confirms the room
+    const canvas = document.getElementById('gameCanvas');
+
+    currentGame = new CompetitiveGame(canvas, {
+        roomCode,
+        sides,
+        callbacks: {
+            onStatus: (msg) => {
+                if (roomStatusEl) roomStatusEl.textContent = msg;
+            },
+            onRoomCreated: (code) => {
+                showGameContainer();
+                const input = document.getElementById('roomCodeInput');
+                if (input) input.value = code;
+                if (roomStatusEl) roomStatusEl.textContent = `Room Code: ${code} (waiting for opponent...)`;
+            },
+            onMatchStart: ({ role }) => {
+                showGameContainer();
+                if (roomStatusEl) roomStatusEl.textContent = `Connected as ${role.toUpperCase()}`;
+            },
+            onExitToMenu: (message) => {
+                exitToMainMenu();
+                if (roomStatusEl) roomStatusEl.textContent = message || 'Could not connect to the server.';
+            }
+        }
+    });
+}
+
+function createCompetitiveRoom() {
+    const input = document.getElementById('roomCodeInput');
+    if (input) input.value = '';
+    startCompetitive(null);
+}
+
+function joinCompetitiveRoom() {
+    const input = document.getElementById('roomCodeInput');
+    const code = (input?.value || '').replace(/\D+/g, '').slice(0, 6);
+    const roomStatusEl = document.getElementById('roomStatus');
+
+    if (code.length !== 6) {
+        if (roomStatusEl) roomStatusEl.textContent = 'Enter a valid 6-digit room code.';
+        return;
+    }
+    startCompetitive(code);
+}
+
+        let currentGame = null;
+        let lastSession = null;
+        let activeOverlayBeforeSnapshot = null;
+
+        // Preload sound effects once
+        sounds.loadSound('bounce', 'assets/bounce.wav');
+        sounds.loadSound('hazard', 'assets/hazard_hit.wav');
+        sounds.loadSound('win', 'assets/level_win.wav');
+        sounds.loadSound('lose', 'assets/level_lose.wav');
+        sounds.loadSound('dot', 'assets/green_dot.wav');
+        sounds.loadSound('launch', 'assets/enter.wav');
+        sounds.loadSound('click', 'assets/click.wav');
+        sounds.loadSound('hover', 'assets/hover.wav');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const zenSidesSelect = document.getElementById('zenSides');
+            zenSidesSelect?.addEventListener('change', () => {
+                sounds.play('hover');
+            });
+
+            document.querySelectorAll('.ui-btn').forEach((btn) => {
+                btn.addEventListener('mouseenter', () => {
+                    sounds.play('hover');
+                });
+            });
+
+            document.querySelectorAll('.level-btn, #pauseMenu .ui-btn, #gameOverMenu .ui-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    sounds.play('click');
+                });
+            });
+        });
+
+        function showGameContainer() {
+    activeOverlayBeforeSnapshot = null;
+    document.documentElement.classList.add('game-active');
+    document.body.classList.add('game-active');
+    document.getElementById('snapshotBar').classList.remove('active');
+    document.getElementById('menu').style.display = 'none';
+    document.getElementById('pauseMenu').classList.remove('active');
+    document.getElementById('gameOverMenu').classList.remove('active');
+    document.getElementById('compGameOverMenu')?.classList.remove('active');
+    document.getElementById('gameContainer').style.display = 'block';
+}
+
+        function takeScreenshot(sourceMenu) {
+    const canvas = document.getElementById('gameCanvas');
+    if (!canvas) return;
+
+    if (sourceMenu === 'gameover') activeOverlayBeforeSnapshot = 'gameOverMenu';
+    else if (sourceMenu === 'comp-gameover') activeOverlayBeforeSnapshot = 'compGameOverMenu';
+    else activeOverlayBeforeSnapshot = 'pauseMenu';
+
+    // Hide overlays so the canvas is unobstructed
+    document.getElementById('pauseMenu')?.classList.remove('active');
+    document.getElementById('gameOverMenu')?.classList.remove('active');
+    document.getElementById('compGameOverMenu')?.classList.remove('active');
+
+    // Redraw frame with blacked-out player silhouette for the snapshot only
+    currentGame?.renderForSnapshot?.({ blackOutPlayer: true });
+
+    // Trigger PNG download from the canvas
+    const dataUrl = canvas.toDataURL('image/png');
+    const link = document.createElement('a');
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    link.download = `heptacolors-${timestamp}.png`;
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    document.getElementById('snapshotBar').classList.add('active');
+}
+
+        function restoreMenuAfterSnapshot() {
+            document.getElementById('snapshotBar').classList.remove('active');
+            if (activeOverlayBeforeSnapshot) {
+                document.getElementById(activeOverlayBeforeSnapshot)?.classList.add('active');
+                activeOverlayBeforeSnapshot = null;
+            }
+        }
+
+        function startZen() {
+            if (currentGame) currentGame.destroy();
+            const sides = parseInt(document.getElementById('zenSides').value, 10);
+            lastSession = { mode: 'zen', sides };
+            showGameContainer();
+
+            const canvas = document.getElementById('gameCanvas');
+            currentGame = new ZenGame(canvas, sides);
+            currentGame.setTouchControlMode(touchControlMode);
+            currentGame.rafId = requestAnimationFrame((ts) => currentGame.update(ts));
+        }
+
+        function startArcade(level) {
+            if (currentGame) currentGame.destroy();
+            lastSession = { mode: 'arcade', level };
+            showGameContainer();
+
+            const canvas = document.getElementById('gameCanvas');
+            if (level === 1) currentGame = new ArcadeLevel1(canvas);
+            else if (level === 2) currentGame = new ArcadeLevel2(canvas);
+            else if (level === 3) currentGame = new ArcadeLevel3(canvas);
+            currentGame.setTouchControlMode?.(touchControlMode);
+
+            currentGame.rafId = requestAnimationFrame((ts) => currentGame.update(ts));
+        }
+
+        function resumeCurrentGame() {
+            document.getElementById('snapshotBar').classList.remove('active');
+            activeOverlayBeforeSnapshot = null;
+            if (currentGame && currentGame.isPaused) {
+                currentGame.togglePause();
+            }
+        }
+
+        function restartCurrentGame() {
+            if (!lastSession) return;
+            if (lastSession.mode === 'zen') {
+                document.getElementById('zenSides').value = String(lastSession.sides);
+                startZen();
+            } else if (lastSession.mode === 'arcade') {
+                startArcade(lastSession.level);
+            }
+        }
+
+        function exitToMainMenu() {
+            document.documentElement.classList.remove('game-active');
+    document.body.classList.remove('game-active');
+    activeOverlayBeforeSnapshot = null;
+    if (currentGame) {
+        currentGame.destroy();
+        currentGame = null;
+    }
+    document.getElementById('snapshotBar').classList.remove('active');
+    document.getElementById('pauseMenu').classList.remove('active');
+    document.getElementById('gameOverMenu').classList.remove('active');
+    document.getElementById('compGameOverMenu')?.classList.remove('active');
+    document.getElementById('gameContainer').style.display = 'none';
+    document.getElementById('menu').style.display = '';
+}
+        
+        const statusEl = document.getElementById('status');
+    function renderSessionBanner() {
+    const token = getAuthToken();
+    const user = getStoredUser();
+
+    if (!token) {
+        statusEl.textContent = 'Not signed in. Log in to save your scores.';
+        return false;
+    }
+
+    //statusEl.textContent = user
+        //? `Authenticated as ${user.name} (${user.email}) user_id: ${user.user_id}.`
+        //: 'Authenticated — using stored JWT.';
+    return true;
+}
+    const authBtn = document.getElementById('auth-btn');
+
+    function syncAuthUi() {
+        const token = getAuthToken();
+        const user = getStoredUser();
+        const isLoggedIn = Boolean(token);
+
+        if (statusEl) {
+    statusEl.style.display = isLoggedIn ? 'none' : '';
+    if (!isLoggedIn) {
+        statusEl.textContent = 'Not signed in. Log in to save your scores.';
+    }
+}
+
+        if (authBtn) {
+            authBtn.textContent = isLoggedIn ? 'Logout' : 'Login';
+            authBtn.classList.toggle('is-logout', isLoggedIn);
+            authBtn.classList.toggle('is-login', !isLoggedIn);
+        }
+    }
+
+    authBtn?.addEventListener('click', () => {
+        if (getAuthToken()) {
+            logoutToAuth();
+        } else {
+            window.location.assign('/auth.html');
+        }
+    });
+
+    let touchControlMode = 'swipe'; // 'swipe' | 'tilt'
+
+function isTouchDevice() {
+    return (
+        window.matchMedia('(pointer: coarse)').matches ||
+        navigator.maxTouchPoints > 0 ||
+        'ontouchstart' in window
+    );
+}
+
+function syncTouchModeButton() {
+    const btn = document.getElementById('touchModeBtn');
+    if (!btn) return;
+    btn.style.display = isTouchDevice() ? '' : 'none';
+    btn.textContent = touchControlMode === 'tilt' ? 'Touch: Tilt' : 'Touch: Swipe';
+}
+
+async function toggleTouchControlMode() {
+    if (!isTouchDevice()) return;
+
+    const nextMode = touchControlMode === 'swipe' ? 'tilt' : 'swipe';
+
+    if (nextMode === 'tilt' && typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+            const permission = await DeviceOrientationEvent.requestPermission();
+            if (permission !== 'granted') return;
+        } catch {
+            return;
+        }
+    }
+
+    touchControlMode = nextMode;
+    syncTouchModeButton();
+    currentGame?.setTouchControlMode?.(touchControlMode);
+}
+
+    syncAuthUi();
+
+    // Expose handlers used by inline onclick attributes
+    Object.assign(window, {
+        restoreMenuAfterSnapshot,
+        startZen,
+        startArcade,
+        createCompetitiveRoom,
+        joinCompetitiveRoom,
+        resumeCurrentGame,
+        restartCurrentGame,
+        exitToMainMenu,
+        takeScreenshot,
+        toggleTouchControlMode
+    });
+</script>
+</body>
+</html>

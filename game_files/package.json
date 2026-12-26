@@ -1,0 +1,15 @@
+{
+  "name": "game_files",
+  "version": "1.0.0",
+
+  "description": "",
+  "main": "arcadeBase.js",
+  "scripts": {
+    "start": "npx http-server -S -C certs\\cert.pem -K certs\\key.pem -p 3000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
