@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HeptaColors</string>
+    <string name="platform_name">android</string>
+    <string name="nav_home">Play</string>
+    <string name="nav_scores">My Scores</string>
+    <string name="nav_list">Leaderboards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_controls">Controls</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_logout">Logout</string>
+    <string name="default_server_url">https://192.168.1.103:3001</string>
+</resources>

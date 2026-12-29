@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Full-screen edge-to-edge game canvas -->
+    <com.heptacolors.app.game.FullScreenGameView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Optional on-screen D-pad overlay -->
+    <LinearLayout
+        android:id="@+id/dpadContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnPadUp"
+            android:layout_width="64dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_btn"
+            android:text="▲"
+            android:textColor="@color/text_white"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPadLeft"
+                android:layout_width="64dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn"
+                android:text="◀"
+                android:textColor="@color/text_white"
+                android:textSize="20sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPadDown"
+                android:layout_width="64dp"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_btn"
+                android:text="▼"
+                android:textColor="@color/text_white"
+                android:textSize="20sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPadRight"
+                android:layout_width="64dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn"
+                android:text="▶"
+                android:textColor="@color/text_white"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Snapshot bar shown after capturing PNG -->
+    <LinearLayout
+        android:id="@+id/snapshotBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Screenshot saved!"
+            android:textColor="@color/text_white"
+            android:textSize="13sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRestoreAfterSnapshot"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_btn"
+            android:paddingHorizontal="12dp"
+            android:text="Back to Menu"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Pause Overlay -->
+    <LinearLayout
+        android:id="@+id/pauseOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay_dim"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Game Paused"
+            android:textColor="@color/text_white"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnResume"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_btn"
+            android:text="Resume"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="17sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRestart"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn"
+            android:text="Restart"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="17sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnMainMenu"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn"
+            android:text="Main Menu"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="17sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnTouchMode"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn"
+            android:text="Swipe"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_cyan"
+            android:textSize="15sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnToggleDpad"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn"
+            android:text="D-Pad: Off"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="15sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSnapshotPause"
+            android:layout_width="110dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_btn"
+            android:text="Snapshot"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <!-- Game Over / Match Over Overlay -->
+    <LinearLayout
+        android:id="@+id/gameOverOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay_dim"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvGameOverTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Game Over"
+            android:textColor="@color/win_gold"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvGameOverReason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"
+            android:gravity="center"
+            android:paddingHorizontal="24dp"
+            android:textColor="@color/text_white"
+            android:textSize="19sp" />
+
+        <TextView
+            android:id="@+id/tvScoreSavedNote"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:textColor="@color/status_blue"
+            android:textSize="13sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnGameOverRestart"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_btn"
+            android:text="Restart"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="17sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnGameOverExit"
+            android:layout_width="210dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn"
+            android:text="Exit to Main Menu"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="17sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSnapshotOver"
+            android:layout_width="110dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_btn"
+            android:text="Snapshot"
+            android:textAllCaps="false"
+            android:textColor="@color/text_white"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+</FrameLayout>

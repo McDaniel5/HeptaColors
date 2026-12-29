@@ -66,7 +66,8 @@ class ZenGame {
 this.swipeThreshold = 22;
 this.swipeCooldownMs = 90;
 this.lastSwipeTs = 0;
-
+// In constructor
+this.keyRepeatCooldownMs = 200; // up from 80 ms
 
         this.boundKeyDown = (e) => {
             if ((e.code === 'KeyP' || e.key === 'p' || e.key === 'P' || e.code === 'Escape') && !e.repeat) {
@@ -275,7 +276,6 @@ this.setTouchControlMode = (mode) => {
 
     async submitScore({ level_id, points, time_sec, platform }) {
     if (this.scoreSubmitted) return;
-    this.scoreSubmitted = true;
 
     const token = localStorage.getItem('hepta_jwt_token');
     if (!token) {
@@ -283,15 +283,11 @@ this.setTouchControlMode = (mode) => {
         return;
     }
 
-    const payload = {
-        level_id,
-        points,
-        time_sec,
-        platform,
-    };
+    const apiBase = window.API_BASE_URL ?? '';
+    const payload = { level_id, points, time_sec, platform };
 
     try {
-        const response = await fetch('https://localhost:3001/api/scores', {
+        const response = await fetch(`${apiBase}/api/scores`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -302,8 +298,10 @@ this.setTouchControlMode = (mode) => {
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-            console.error('Failed to submit score:', data.error || response.status);
+            console.error('Failed to submit score:', response.status, data.error || data);
+            return;
         }
+        this.scoreSubmitted = true;
     } catch (err) {
         console.error('Network error submitting score:', err);
     }
@@ -486,10 +484,11 @@ renderForSnapshot({ blackOutPlayer = true } = {}) {
 
         if (!this.gameWon && !this.gameLost) {
             // 1. Keyboard Input
-            const left_bool = (this.keysPressed['ArrowLeft'] && timestamp - this.keyTimers['ArrowLeft'] > 80)||(this.keysPressed['KeyA'] && timestamp - this.keyTimers['KeyA'] > 80);
-            const right_bool = (this.keysPressed['ArrowRight'] && timestamp - this.keyTimers['ArrowRight'] > 80)||(this.keysPressed['KeyD'] && timestamp - this.keyTimers['KeyD'] > 80);
-            const up_bool = (this.keysPressed['ArrowUp'] && timestamp - this.keyTimers['ArrowUp'] > 80)||(this.keysPressed['KeyW'] && timestamp - this.keyTimers['KeyW'] > 80);
-            const down_bool = (this.keysPressed['ArrowDown'] && timestamp - this.keyTimers['ArrowDown'] > 80)||(this.keysPressed['KeyS'] && timestamp - this.keyTimers['KeyS'] > 80);
+           const cd = this.keyRepeatCooldownMs;
+const left_bool  = (this.keysPressed['ArrowLeft']  && timestamp - this.keyTimers['ArrowLeft']  > cd) || (this.keysPressed['KeyA'] && timestamp - this.keyTimers['KeyA'] > cd);
+const right_bool = (this.keysPressed['ArrowRight'] && timestamp - this.keyTimers['ArrowRight'] > cd) || (this.keysPressed['KeyD'] && timestamp - this.keyTimers['KeyD'] > cd);
+const up_bool    = (this.keysPressed['ArrowUp']    && timestamp - this.keyTimers['ArrowUp']    > cd) || (this.keysPressed['KeyW'] && timestamp - this.keyTimers['KeyW'] > cd);
+const down_bool  = (this.keysPressed['ArrowDown']  && timestamp - this.keyTimers['ArrowDown']  > cd) || (this.keysPressed['KeyS'] && timestamp - this.keyTimers['KeyS'] > cd);
             if (left_bool) {
                 this.vx -= this.speedStep; this.keyTimers['ArrowLeft'] = timestamp; this.keyTimers['KeyA'] = timestamp;
             }

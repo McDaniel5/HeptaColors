@@ -1,6 +1,6 @@
 import { getAuthToken, getStoredUser, logoutToAuth } from '/auth.js';
 
-const SCORES_BASE_URL = 'https://192.168.1.103:3001/api/scores';
+const SCORES_BASE_URL = `${window.location.protocol}//${window.location.hostname}:3001/api/scores`;
 
 const statusEl = document.getElementById('status');
 const authBtn = document.getElementById('auth-btn');
@@ -27,7 +27,7 @@ function renderSessionBanner() {
     }
 
     statusEl.textContent = user
-        ? `Authenticated as ${user.name} (${user.email}) user_id: ${user.user_id}.`
+        ? `Authenticated as ${user.name} #${user.user_id}.`//(${user.email}) user_id:
         : 'Authenticated — using stored JWT.';
     return true;
 }
@@ -92,7 +92,7 @@ function renderUserScores(data) {
 
             return `
                 <div class="level-group">
-                    <h4>${escapeHtml(grp.level_mode)} (Level ID: ${grp.level_id}, ${grp.num_sides} sides)</h4>
+                    <h4>${escapeHtml(grp.level_mode)}</h4>
                     <table>
                         <thead>
                             <tr>
@@ -109,7 +109,7 @@ function renderUserScores(data) {
         .join('');
 
     userScoresResult.innerHTML = `
-        <p><strong>User:</strong> ${escapeHtml(data.user)} | <strong>Platform:</strong> ${escapeHtml(data.platform)} | <strong>Total Scores:</strong> ${data.total_scores}</p>
+        <p><strong>User:</strong> ${escapeHtml(data.user)} | <strong>Platform:</strong> ${escapeHtml(data.platform)}</p>
         ${sectionsHtml}
     `;
 }

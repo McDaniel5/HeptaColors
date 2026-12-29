@@ -8,26 +8,43 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0 16px 40px 16px;
-    min-height: 100vh;
-    background-color: #18181b;
-    background-image:url('/images/blue_space_merged.jpg');
-    background-position:center top;
-    background-repeat:repeat-y;
-    background-size:100% auto;
-    color: #f4f4f5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
+            margin: 0;
+            padding: 0 16px 40px 16px;
+            min-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: transparent;
+            color: #f4f4f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
         }
 
+        .space-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #18181b;
+    background-image: url('/images/blue_space_merged.jpg');
+    background-position: center top;
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+}
+
+@media (max-width: 720px) {
+    .space-backdrop {
+        background-image: url('/images/blue_space_rotated_merged.jpg'); /* your pre-rotated image */
+    }
+}
         .top-header {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: none;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 720px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr);
     align-items: center;
     gap: 12px;
     margin: 10px 0 24px 0;
@@ -38,7 +55,8 @@
     grid-column: 2;
     justify-self: center;
     width: 100%;
-    max-width: 720px;
+    max-width: 520px;
+    min-width: 0;
     box-sizing: border-box;
     display: flex;
     justify-content: space-around;
@@ -49,7 +67,7 @@
     margin: 0;
 }
 
-.navbar a {
+        .navbar a {
             color: white;
             text-decoration: none;
             font-size: 20px;
@@ -59,73 +77,84 @@
             color: #00ffe1;
         }
 
-#auth-btn {
-    grid-column: 3;
-    justify-self: end;
-    position: static;
-    margin: 0;
-    padding: 10px 20px;
-    font-size: 18px;
-    font-weight: normal;
-    border: 2px solid #555;
-    border-radius: 5px;
-    background: #52525b;
-    color: #fff;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    white-space: nowrap;
-}
+        #auth-btn {
+            grid-column: 3;
+            justify-self: end;
+            position: static;
+            margin: 0;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: normal;
+            border: 2px solid #555;
+            border-radius: 5px;
+            background: #52525b;
+            color: #fff;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            white-space: nowrap;
+        }
 
-#auth-btn.is-logout:hover {
-    background: #e74d4d;
-}
+        #auth-btn.is-logout:hover {
+            background: #e74d4d;
+        }
 
-#auth-btn.is-login:hover {
-    background: #3de99e;
-    color: #111;
-}
+        #auth-btn.is-login:hover {
+            background: #3de99e;
+            color: #111;
+        }
 
-@media (max-width: 760px) {
-    .top-header {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        margin-bottom: 16px;
-    }
+        @media (max-width: 480px) {
+            .top-header {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
 
-    #auth-btn {
-        grid-column: 1;
-        order: 2;
-        justify-self: end;
-        padding: 7px 14px;
-        font-size: 15px;
-    }
+            #auth-btn {
+                grid-column: 1;
+                order: 2;
+                justify-self: end;
+                padding: 7px 14px;
+                font-size: 15px;
+            }
 
-    .navbar {
-        grid-column: 1;
-        order: 1;
-        justify-content: space-between;
-        padding: 10px 12px;
-        gap: 8px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
+            .navbar {
+                grid-column: 1;
+                order: 1;
+                justify-content: space-between;
+                padding: 10px 12px;
+                gap: 8px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
 
-    .navbar a {
-        font-size: 20px;
-        white-space: nowrap;
-    }
-}
+            .navbar a {
+                font-size: 20px;
+                white-space: nowrap;
+            }
+        }
+
+        h2 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 14px 0;
+        }
+
         .card {
+            position: relative;
+            z-index: 1;
             width: 100%;
-    max-width: 720px;
-    box-sizing: border-box;
+            max-width: 520px;
+            box-sizing: border-box;
             padding: 16px;
             margin-bottom: 20px;
             border: 1px solid #3f3f46;
             border-radius: 8px;
             background: #27272a99;
+            backdrop-filter: blur(6px);
         }
+
         .row {
             display: flex;
             flex-wrap: wrap;
@@ -133,16 +162,19 @@
             align-items: center;
             margin-top: 10px;
         }
+
         input, select, button {
             padding: 9px 12px;
             font-size: 14px;
             border-radius: 6px;
             border: 1px solid #52525b;
         }
+
         input, select {
             background: #18181b;
             color: #f4f4f5;
         }
+
         button {
             cursor: pointer;
             background: #2563eb;
@@ -150,16 +182,21 @@
             border: none;
             font-weight: bold;
         }
+
         button:hover {
             background: #1d4ed8;
         }
+
         a {
             color: #60a5fa;
         }
+
         #status {
+            position: relative;
+            z-index: 1;
             width: 100%;
-    max-width: 720px;
-    box-sizing: border-box;
+            max-width: 520px;
+            box-sizing: border-box;
             padding: 12px;
             border-radius: 6px;
             background: #27272a;
@@ -167,26 +204,31 @@
             margin-bottom: 20px;
             white-space: pre-wrap;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 12px;
         }
+
         th, td {
             border: 1px solid #3f3f46;
             padding: 8px 10px;
             text-align: left;
             font-size: 14px;
         }
+
         th {
             background: #18181b;
         }
+
         .level-group {
             margin-top: 14px;
         }
     </style>
 </head>
 <body>
+    <div class="space-backdrop" aria-hidden="true"></div>
     <header class="top-header">
         <nav class="navbar">
         <a href="/game/game.html">Home</a>

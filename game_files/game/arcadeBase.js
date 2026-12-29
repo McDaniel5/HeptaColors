@@ -339,6 +339,7 @@ this.setTouchControlMode = (mode) => {
         return;
     }
 
+    const apiBase = window.API_BASE_URL ?? '';
     const payload = {
         level_id,
         points,
@@ -347,7 +348,7 @@ this.setTouchControlMode = (mode) => {
     };
 
     try {
-        const response = await fetch('https://localhost:3001/api/scores', {
+        const response = await fetch(`${apiBase}/api/scores`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

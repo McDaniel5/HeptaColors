@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_cyan">#00FFE1</color>
+    <color name="bg_base">#1A1A1A</color>
+    <color name="bg_dark">#18181B</color>
+    <color name="border_btn">#555555</color>
+    <color name="border_muted">#3F3F46</color>
+    <color name="btn_auth_idle">#52525B</color>
+    <color name="btn_blue">#2563EB</color>
+    <color name="btn_blue_hover">#1D4ED8</color>
+    <color name="btn_login_green">#3DE99E</color>
+    <color name="btn_logout_red">#E74D4D</color>
+    <color name="card_bg">#9927272A</color>
+    <color name="card_bg_solid">#27272A</color>
+    <color name="green_square">#00FF64</color>
+    <color name="hazard_dark_red">#780000</color>
+    <color name="hazard_red">#FF0000</color>
+    <color name="lose_red">#FF3232</color>
+    <color name="nav_active">#7897BA</color>
+    <color name="navbar_bg">#232731</color>
+    <color name="overlay_dim">#C7000000</color>
+    <color name="player_blue">#38BDF8</color>
+    <color name="player_orange">#DA9945</color>
+    <color name="status_blue">#93C5FD</color>
+    <color name="text_muted">#A1A1AA</color>
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="win_gold">#C8C800</color>
+    <string name="app_name">HeptaColors</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_logout">Logout</string>
+    <string name="default_server_url">https://192.168.1.103:3001</string>
+    <string name="nav_controls">Controls</string>
+    <string name="nav_home">Play</string>
+    <string name="nav_list">Leaderboards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_scores">My Scores</string>
+    <string name="platform_name">android</string>
+    <style name="Animation.HeptaColors.None" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+        <item name="android:taskOpenEnterAnimation">@null</item>
+        <item name="android:taskOpenExitAnimation">@null</item>
+        <item name="android:taskCloseEnterAnimation">@null</item>
+        <item name="android:taskCloseExitAnimation">@null</item>
+        <item name="android:taskToFrontEnterAnimation">@null</item>
+        <item name="android:taskToFrontExitAnimation">@null</item>
+        <item name="android:taskToBackEnterAnimation">@null</item>
+        <item name="android:taskToBackExitAnimation">@null</item>
+    </style>
+    <style name="Theme.HeptaColors" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/btn_blue</item>
+        <item name="colorPrimaryVariant">@color/btn_blue_hover</item>
+        <item name="colorOnPrimary">@color/text_white</item>
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="android:windowBackground">@color/bg_base</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:windowAnimationStyle">@style/Animation.HeptaColors.None</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="Theme.HeptaColors.FullScreen" parent="Theme.HeptaColors">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

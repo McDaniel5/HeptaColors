@@ -1,0 +1,138 @@
+[
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_enter.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\enter.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_navbar.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_navbar.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_scores.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_scores.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_ic_history.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\ic_history.xml"
+    },
+    {
+        "merged": "com.heptacolors.app-debug-3:/layout_activity_profile.xml.flat",
+        "source": "com.heptacolors.app-main-5:/layout/activity_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_logo_bgrm_edit.png.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\logo_bgrm_edit.png"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_auth.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_auth.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_btn_primary.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_btn_primary.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_level_win.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\level_win.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_include_bottomnav.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\include_bottomnav.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_green_dot.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\green_dot.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_hover.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\hover.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_ic_trophy.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\ic_trophy.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_controls.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_controls.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_card.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_btn_emerald.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_btn_emerald.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_include_topbar.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\include_topbar.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_bounce.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\bounce.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_click.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\click.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_ic_scores.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\ic_scores.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_leaderboard.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_leaderboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_nav_pill.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_nav_pill.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_hazard_hit.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\hazard_hit.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_hover_ball.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\hover_ball.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_ic_play.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\ic_play.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_game.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_game.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable-nodpi_blue_space_rotated.jpg.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable-nodpi\\blue_space_rotated.jpg"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_btn_auth.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_btn_auth.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_bottom_nav.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_bottom_nav.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_input.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_input.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\drawable_bg_btn.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\drawable\\bg_btn.xml"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\raw_level_lose.wav.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\raw\\level_lose.wav"
+    },
+    {
+        "merged": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-debug-3:\\layout_activity_profile.xml.flat",
+        "source": "C:\\Users\\danij\\.gradle\\daemon\\9.6.0\\com.heptacolors.app-main-5:\\layout\\activity_profile.xml"
+    }
+]

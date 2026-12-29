@@ -1,0 +1,8 @@
+com.heptacolors.app-pngs-0 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\build\generated\res\pngs\debug
+com.heptacolors.app-updated_navigation_xml-1 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\build\generated\updated_navigation_xml\debug
+com.heptacolors.app-packageDebugResources-2 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.heptacolors.app-packageDebugResources-3 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.heptacolors.app-debug-4 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.heptacolors.app-debug-5 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\src\debug\res
+com.heptacolors.app-main-6 C:\FE\M2Letnik\Seminar\Projekt\HeptaColorsProject\android_app\app\src\main\res
+gradleHome-0 C:\Users\danij\.gradle

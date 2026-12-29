@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HeptaColors.FullScreen" parent="Theme.HeptaColors">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowAnimationStyle">@style/Animation.HeptaColors.None</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+</resources>

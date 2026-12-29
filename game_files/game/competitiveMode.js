@@ -1237,6 +1237,11 @@ this.errorMessage = null;
         else if (this.coverage.blue > this.coverage.orange) title = 'BLUE WINS!';
         else if (this.coverage.orange > this.coverage.blue) title = 'ORANGE WINS!';
 
+        // Show the result from this player's point of view
+        if (this.role && title !== 'DRAW!') {
+            title = title.startsWith(this.role.toUpperCase()) ? 'YOU WIN!' : 'YOU LOSE!';
+        }
+
         const subtitle = `${reason} (blue: ${this.coverage.blue.toFixed(1)}% vs orange: ${this.coverage.orange.toFixed(1)}%)`;
         document.getElementById('pauseMenu')?.classList.remove('active');
         document.getElementById('gameOverMenu')?.classList.remove('active');

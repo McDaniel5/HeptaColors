@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_base">#1A1A1A</color>
+    <color name="bg_dark">#18181B</color>
+    <color name="navbar_bg">#232731</color>
+    <color name="card_bg">#9927272A</color>
+    <color name="card_bg_solid">#27272A</color>
+    <color name="border_muted">#3F3F46</color>
+    <color name="border_btn">#555555</color>
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_muted">#A1A1AA</color>
+    <color name="nav_active">#7897BA</color>
+    <color name="accent_cyan">#00FFE1</color>
+    <color name="btn_blue">#2563EB</color>
+    <color name="btn_blue_hover">#1D4ED8</color>
+    <color name="btn_auth_idle">#52525B</color>
+    <color name="btn_login_green">#3DE99E</color>
+    <color name="btn_logout_red">#E74D4D</color>
+    <color name="status_blue">#93C5FD</color>
+    <color name="player_blue">#38BDF8</color>
+    <color name="player_orange">#DA9945</color>
+    <color name="green_square">#00FF64</color>
+    <color name="hazard_red">#FF0000</color>
+    <color name="hazard_dark_red">#780000</color>
+    <color name="win_gold">#C8C800</color>
+    <color name="lose_red">#FF3232</color>
+    <color name="overlay_dim">#C7000000</color>
+</resources>

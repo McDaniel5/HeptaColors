@@ -21,6 +21,7 @@
 </script>-->
 </head>
 <body>
+    <div class="space-backdrop" aria-hidden="true"></div>
     <script type="module">
     import { logoutToAuth } from '/auth.js';
 
@@ -156,7 +157,9 @@
 
     <script type="module">
         import { API_BASE, WS_URL } from '/config.js';
-        import { getAuthToken, getStoredUser, logoutToAuth } from '/auth.js';
+import { getAuthToken, getStoredUser, logoutToAuth } from '/auth.js';
+
+window.API_BASE_URL = API_BASE;
 
         import { CompetitiveGame } from './competitiveMode.js';
 

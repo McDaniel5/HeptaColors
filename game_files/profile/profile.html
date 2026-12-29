@@ -20,6 +20,24 @@
     background-size: cover;
 }
 
+.space-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #18181b;
+    background-image: url('/images/blue_space_merged.jpg');
+    background-position: center top;
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+}
+
+@media (max-width: 720px) {
+    .space-backdrop {
+        background-image: url('/images/blue_space_rotated_merged.jpg'); /* your pre-rotated image */
+    }
+}
+
         .top-header {
     width: 100%;
     max-width: none;
@@ -83,7 +101,7 @@
     color: #111;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 480px) {
     .top-header {
         grid-template-columns: 1fr;
         gap: 8px;
@@ -188,6 +206,7 @@
     </style>
 </head>
 <body>
+    <div class="space-backdrop" aria-hidden="true"></div>
     <script type="module">
     import { logoutToAuth } from '/auth.js';
 

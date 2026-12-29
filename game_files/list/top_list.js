@@ -1,6 +1,6 @@
 import { getAuthToken, getStoredUser, logoutToAuth } from '/auth.js';
 
-const SCORES_BASE_URL = 'https://192.168.1.103:3001/api/scores';
+const SCORES_BASE_URL = `${window.location.protocol}//${window.location.hostname}:3001/api/scores`;
 
 const statusEl = document.getElementById('status');
 const authBtn = document.getElementById('auth-btn');
@@ -27,7 +27,7 @@ function renderSessionBanner() {
     }
 
     statusEl.textContent = user
-        ? `Authenticated as ${user.name} (${user.email}) user_id: ${user.user_id}.`
+        ? `Authenticated as ${user.name} #${user.user_id}.`
         : 'Authenticated — using stored JWT.';
     return true;
 }
@@ -72,7 +72,7 @@ function renderLeaderboard(data) {
     const rows = Array.isArray(data.leaderboard) ? data.leaderboard : [];
     //console.log('Leaderboard data:', data);
     const levelInfo = data.level
-        ? `${data.level.level_mode} (ID ${data.level.level_id}, ${data.level.num_sides} sides, ${data.level.time_limit}s)`
+        ? `${data.level.level_mode}` //(ID ${data.level.level_id}, ${data.level.num_sides} sides, ${data.level.time_limit}s)
         : '';
 
     if (rows.length === 0) {
@@ -94,8 +94,9 @@ function renderLeaderboard(data) {
         )
         .join('');
 
+        //| <strong>Level:</strong> ${escapeHtml(levelInfo)}
     leaderboardResult.innerHTML = `
-        <p><strong>Platform:</strong> ${escapeHtml(data.platform)} | <strong>Level:</strong> ${escapeHtml(levelInfo)}</p>
+        <p><strong>Platform:</strong> ${escapeHtml(data.platform)} </p>
         <table>
             <thead>
                 <tr>

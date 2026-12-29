@@ -8,48 +8,66 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0 16px 40px 16px;
-    min-height: 100vh;
-    background-color: #18181b;
-    background-image:url('images/blue_space_merged.jpg');
-    background-position:center top;
-    background-repeat:repeat-y;
-    background-size:100% auto;
-    color: #f4f4f5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
+            margin: 0;
+            padding: 0 16px 40px 16px;
+            min-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: transparent;
+            color: #f4f4f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
         }
 
+        .space-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #18181b;
+    background-image: url('/images/blue_space_merged.jpg');
+    background-position: center top;
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+}
+
+@media (max-width: 720px) {
+    .space-backdrop {
+        background-image: url('/images/blue_space_rotated_merged.jpg'); /* your pre-rotated image */
+    }
+}
+
         .top-header {
-    width: 100%;
-    max-width: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 480px minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-    margin: 10px 0 24px 0;
-    box-sizing: border-box;
-}
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: none;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 480px minmax(0, 1fr);
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0 24px 0;
+            box-sizing: border-box;
+        }
 
-.navbar {
-    grid-column: 2;
-    justify-self: center;
-    width: 100%;
-    max-width: 720px;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: space-around;
-    background-color: #232731;
-    padding: 14px 20px;
-    gap: 20px;
-    border-radius: 8px;
-    margin: 0;
-}
+        .navbar {
+            grid-column: 2;
+            justify-self: center;
+            width: 100%;
+            max-width: 720px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-around;
+            background-color: #232731;
+            padding: 14px 20px;
+            gap: 20px;
+            border-radius: 8px;
+            margin: 0;
+        }
 
-.navbar a {
+        .navbar a {
             color: white;
             text-decoration: none;
             font-size: 20px;
@@ -58,47 +76,53 @@
         .navbar a:hover {
             color: #00ffe1;
         }
-@media (max-width: 480px) {
-    .top-header {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        margin-bottom: 16px;
-    }
 
-    #auth-btn {
-        grid-column: 1;
-        order: 1;
-        justify-self: end;
-        padding: 7px 14px;
-        font-size: 15px;
-    }
+        @media (max-width: 480px) {
+            .top-header {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
 
-    .navbar {
-        grid-column: 1;
-        order: 2;
-        justify-content: space-between;
-        padding: 10px 12px;
-        gap: 8px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
+            #auth-btn {
+                grid-column: 1;
+                order: 1;
+                justify-self: end;
+                padding: 7px 14px;
+                font-size: 15px;
+            }
 
-    .navbar a {
-        font-size: 20px;
-        white-space: nowrap;
-    }
-}
+            .navbar {
+                grid-column: 1;
+                order: 2;
+                justify-content: space-between;
+                padding: 10px 12px;
+                gap: 8px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .navbar a {
+                font-size: 20px;
+                white-space: nowrap;
+            }
+        }
+
         h2 {
+            position: relative;
+            z-index: 1;
             width: 100%;
-    max-width: 480px;
-    box-sizing: border-box;
+            max-width: 480px;
+            box-sizing: border-box;
             margin-bottom: 16px;
         }
 
         .card {
+            position: relative;
+            z-index: 1;
             width: 100%;
-    max-width: 480px;
-    box-sizing: border-box;
+            max-width: 480px;
+            box-sizing: border-box;
             padding: 18px 20px;
             margin-bottom: 20px;
             border: 1px solid #3f3f46;
@@ -149,6 +173,7 @@
     </style>
 </head>
 <body>
+    <div class="space-backdrop" aria-hidden="true"></div>
     <header class="top-header">
     <nav class="navbar">
         <a href="/game/game.html">Home</a>

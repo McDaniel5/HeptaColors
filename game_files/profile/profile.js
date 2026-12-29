@@ -1,6 +1,6 @@
 import { getAuthToken, getStoredUser, logoutToAuth } from '/auth.js';
 
-const AUTH_BASE_URL = 'https://192.168.1.103:3001/api/auth';
+const AUTH_BASE_URL = `${window.location.protocol}//${window.location.hostname}:3001/api/auth`;
 const TOKEN_STORAGE_KEY = 'hepta_jwt_token';
 const USER_STORAGE_KEY = 'hepta_user_info';
 
